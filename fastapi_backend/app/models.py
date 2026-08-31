@@ -24,8 +24,8 @@ class TaskCreate(BaseModel):
     title: str = Field(
         ...,
         min_length=1,
-        max_length=120,
-        description="Required non-blank title, up to 120 characters.",
+        max_length=80,
+        description="Required non-blank title, up to 80 characters.",
     )
     description: str = Field(
         default="",
