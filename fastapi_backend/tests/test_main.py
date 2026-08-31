@@ -58,6 +58,17 @@ def test_create_rejects_invalid_payloads(client: TestClient, payload: dict[str, 
     assert response.status_code == 422
 
 
+def test_create_enforces_80_character_title_boundary(client: TestClient) -> None:
+    """Task creation accepts 80-character titles and rejects titles of 81 characters."""
+    maximum_length_title = "x" * 80
+    accepted = client.post("/tasks", json={"title": maximum_length_title})
+    rejected = client.post("/tasks", json={"title": "x" * 81})
+
+    assert accepted.status_code == 201
+    assert accepted.json()["title"] == maximum_length_title
+    assert rejected.status_code == 422
+
+
 def test_unknown_task_returns_clear_404(client: TestClient) -> None:
     """Read, update, and delete routes return a consistent missing-task response."""
     assert client.get("/tasks/999").status_code == 404
